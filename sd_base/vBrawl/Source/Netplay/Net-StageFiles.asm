@@ -1371,26 +1371,6 @@ HOOK @ $800F3B4C
 	bctr					# /
 }
 
-##############################################
-Universal Stage Camera Speed: 2.0 [DukeItOut]
-#
-# This code makes having a consistent camera
-# across the entirety of a build much easier.
-# Instead of loading from the stage files, it
-# is brute forced.
-#
-# Recommended values:
-# 1.0  (0x3F800000) (Brawl)
-# 1.45 (0x3FB9999A) (Personal preference)
-# 2.0  (0x40000000) (Project M)
-##############################################
-HOOK @ $8009D0C0
-{
-    lis r12, 0x4000         # \ 2.0 (0x40000000) in PM
-    ori r12, r12, 0x0000    # / This operaton is technically not necessary for this specific value, but it is left here for user customization convenience.
-    stw r12, 0xB8(r3)       # sets Camera Speed from PAC, used to do so from f2
-}
-
 ######################################################################################
 Custom Stage Select Screen V2 [Spunit, Phantom Wings, SOJ, Yohan1044, DukeItOut, JOJI]
 ######################################################################################
